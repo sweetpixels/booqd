@@ -1,1 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obra SASS Kit — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  /* ─── Design Tokens ───────────────────────────────────────── */
+  :root {
+    /* Semantic Colors (light mode) */
+    --bg:              #ffffff;
+    --fg:              #0a0a0a;
+    --primary:         #171717;
+    --primary-fg:      #fafafa;
+    --secondary:       #f5f5f5;
+    --secondary-fg:    #171717;
+    --muted:           #f5f5f5;
+    --muted-fg:        #737373;
+    --border:          #e5e5e5;
+    --accent:          #f5f5f5;
+    --accent-fg:       #171717;
+    --destructive:     #ffe2e2;
+    --destructive-fg:  #dc2626;
+    --card:            #ffffff;
+    --card-fg:         #0a0a0a;
+    --input:           #ffffff;
+    --ring:            #d4d4d4;
 
+    /* Brand Neutral Scale */
+    --n-50:  #fafafa;
+    --n-100: #f5f5f5;
+    --n-200: #e5e5e5;
+    --n-300: #d4d4d4;
+    --n-400: #a3a3a3;
+    --n-500: #737373;
+    --n-600: #525252;
+    --n-700: #404040;
+    --n-800: #262626;
+    --n-900: #171717;
+    --n-950: #0a0a0a;
+
+    /* Brand Blue Scale */
+    --b-50:  #eff6ff;
+    --b-100: #dbeafe;
+    --b-200: #bfdbfe;
+    --b-300: #93c5fd;
+    --b-400: #60a5fa;
+    --b-500: #3b82f6;
+    --b-600: #2563eb;
+    --b-700: #1d4ed8;
+    --b-800: #1e40af;
+    --b-900: #1e3a8a;
+    --b-950: #172554;
+
+    /* Spacing */
+    --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;
+    --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+    --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+    --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+    /* Border Radii */
+    --radius-sm: 4px; --radius-md: 6px;
+    --radius-lg: 8px; --radius-xl: 12px;
+    --radius-2xl: 16px; --radius-full: 9999px;
+
+    /* Typography */
+    --font-sans: 'Geist', sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+  }
+
+  /* ─── Dark Mode Tokens ───────────────────────────────────── */
+  [data-theme="dark"] {
+    --bg:              #0a0a0a;
+    --fg:              #fafafa;
+    --primary:         #fafafa;
+    --primary-fg:      #0a0a0a;
+    --secondary:       #1a1a1a;
+    --secondary-fg:    #fafafa;
+    --muted:           #1a1a1a;
+    --muted-fg:        #737373;
+    --border:          #262626;
+    --accent:          #1a1a1a;
+    --accent-fg:       #fafafa;
+    --destructive:     #3b0d0d;
+    --destructive-fg:  #f87171;
+    --card:            #111111;
+    --card-fg:         #fafafa;
+    --input:           #111111;
+    --ring:            #404040;
+    --n-50:            #0a0a0a;
+    --n-100:           #171717;
+    --n-200:           #262626;
+    --n-300:           #404040;
+    --n-400:           #525252;
+    --n-500:           #737373;
+    --n-600:           #a3a3a3;
+    --n-700:           #d4d4d4;
+    --n-800:           #e5e5e5;
+    --n-900:           #f5f5f5;
+    --n-950:           #fafafa;
+    --b-50:            #172554;
+    --b-100:           #1e3a8a;
+    --b-200:           #1e40af;
+    --b-300:           #1d4ed8;
+    --b-400:           #2563eb;
+    --b-500:           #3b82f6;
+    --b-600:           #60a5fa;
+    --b-700:           #93c5fd;
+    --b-800:           #bfdbfe;
+    --b-900:           #dbeafe;
+    --b-950:           #eff6ff;
+  }
+
+  /* ─── Theme transition ───────────────────────────────────── */
+  body, .sidebar, .page-hero, .section, .component-card,
+  .font-card, .radius-card, .semantic-table, .color-swatch,
+  .scale-swatch, .spacing-bar-wrap, .input-field, .card-demo {
+    transition: background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease;
+  }
+
+  /* ─── Dark mode toggle button ────────────────────────────── */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    width: calc(100% - var(--sp-8));
+    margin: auto var(--sp-4) 0;
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--muted-fg);
+    font-size: 13px;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.2s;
+    text-align: left;
+  }
+
+  .theme-toggle:hover { background: var(--muted); color: var(--fg); }
+
+  .toggle-icon {
+    width: 28px; height: 16px;
+    border-radius: var(--radius-full);
+    background: var(--border);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .toggle-icon::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--muted-fg);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  [data-theme="dark"] .toggle-icon { background: var(--b-500); }
+  [data-theme="dark"] .toggle-icon::after {
+    transform: translateX(12px);
+    background: #fff;
+  }
+
+  .toggle-label { flex: 1; }
+  .toggle-mode { font-family: var(--font-mono); font-size: 10px; }
+
+  /* ─── Split view (Components section) ───────────────────── */
+  .split-toggle-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+  }
+
+  .split-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    color: var(--muted-fg);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .split-btn:hover { background: var(--muted); color: var(--fg); }
+  .split-btn.active {
+    background: var(--fg);
+    color: var(--primary-fg);
+    border-color: var(--fg);
+  }
+
+  .split-btn svg { width: 13px; height: 13px; }
+
+  /* Split view layout */
+  .components-split {
+    display: none;
+  }
+
+  .components-split.visible {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .split-pane {
+    padding: var(--sp-6);
+  }
+
+  .split-pane-light {
+    background: #ffffff;
+    --bg: #ffffff; --fg: #0a0a0a; --primary: #171717;
+    --primary-fg: #fafafa; --secondary: #f5f5f5; --secondary-fg: #171717;
+    --muted: #f5f5f5; --muted-fg: #737373; --border: #e5e5e5;
+    --card: #ffffff; --card-fg: #0a0a0a; --input: #ffffff; --ring: #d4d4d4;
+  }
+
+  .split-pane-dark {
+    background: #0a0a0a;
+    --bg: #0a0a0a; --fg: #fafafa; --primary: #fafafa;
+    --primary-fg: #0a0a0a; --secondary: #1a1a1a; --secondary-fg: #fafafa;
+    --muted: #1a1a1a; --muted-fg: #737373; --border: #262626;
+    --card: #111111; --card-fg: #fafafa; --input: #111111; --ring: #404040;
+    --destructive: #3b0d0d; --destructive-fg: #f87171;
+  }
+
+  .split-pane-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-bottom: var(--sp-4);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .split-pane-light .split-pane-label { color: #a3a3a3; border-color: #e5e5e5; }
+  .split-pane-dark .split-pane-label  { color: #525252; border-color: #262626; }
+
+  .split-pane .components-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .split-pane .component-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .split-pane .component-preview {
+    padding: var(--sp-5);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    border-bottom: 1px solid var(--border);
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+  }
+
+  .split-pane .component-label {
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* scoped button styles for split panes */
+  .split-pane .btn-primary {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+  }
+  .split-pane .btn-secondary {
+    background: var(--secondary) !important;
+    color: var(--secondary-fg) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .btn-outline {
+    background: transparent !important;
+    color: var(--fg) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .btn-ghost {
+    background: transparent !important;
+    color: var(--muted-fg) !important;
+  }
+  .split-pane .btn-destructive {
+    background: var(--destructive) !important;
+    color: var(--destructive-fg) !important;
+  }
+  .split-pane .badge-secondary {
+    background: var(--secondary) !important;
+    color: var(--secondary-fg) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .badge-outline {
+    background: transparent !important;
+    color: var(--fg) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .input-field {
+    background: var(--input) !important;
+    color: var(--fg) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .input-label { color: var(--fg) !important; }
+  .split-pane .card-demo {
+    background: var(--card) !important;
+    border-color: var(--border) !important;
+  }
+  .split-pane .card-demo-title { color: var(--fg) !important; }
+  .split-pane .card-demo-body  { color: var(--muted-fg) !important; }
+
+  /* hero gradient in dark mode */
+  [data-theme="dark"] .page-hero::before {
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, #172554 0%, transparent 70%);
+  }
+
+  /* ─── Reset & Base ────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Layout ─────────────────────────────────────────────── */
+  .page-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ─── Sidebar Nav ─────────────────────────────────────────── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--n-50);
+    border-right: 1px solid var(--border);
+    padding: var(--sp-8) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .sidebar-logo {
+    padding: 0 var(--sp-6) var(--sp-6);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--sp-4);
+  }
+
+  .sidebar-logo .wordmark {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--fg);
+  }
+
+  .sidebar-logo .tagline {
+    font-size: 11px;
+    color: var(--muted-fg);
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-section {
+    padding: 0 var(--sp-4);
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted-fg);
+    padding: var(--sp-3) var(--sp-2) var(--sp-2);
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--sp-2) var(--sp-2);
+    font-size: 13.5px;
+    color: var(--muted-fg);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: background 0.15s, color 0.15s;
+    font-weight: 400;
+  }
+
+  .nav-link:hover {
+    background: var(--border);
+    color: var(--fg);
+  }
+
+  .nav-link.active {
+    background: var(--fg);
+    color: var(--primary-fg);
+    font-weight: 500;
+  }
+
+  /* ─── Main Content ────────────────────────────────────────── */
+  .main {
+    overflow-y: auto;
+  }
+
+  /* ─── Page Header ─────────────────────────────────────────── */
+  .page-hero {
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-20) var(--sp-16) var(--sp-12);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, var(--b-50) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+    color: var(--b-600);
+    background: var(--b-50);
+    border: 1px solid var(--b-200);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--sp-5);
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--b-500);
+  }
+
+  .page-hero h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: var(--sp-4);
+    position: relative;
+  }
+
+  .page-hero p {
+    font-size: 18px;
+    color: var(--muted-fg);
+    line-height: 1.6;
+    max-width: 560px;
+    position: relative;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: var(--sp-6);
+    margin-top: var(--sp-8);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+    position: relative;
+  }
+
+  .hero-meta span strong { color: var(--fg); }
+
+  /* ─── Sections ────────────────────────────────────────────── */
+  .section {
+    padding: var(--sp-16);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    margin-bottom: var(--sp-10);
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted-fg);
+    font-family: var(--font-mono);
+    margin-bottom: var(--sp-2);
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: var(--sp-3);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted-fg);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* ─── Color Swatches ──────────────────────────────────────── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-8);
+  }
+
+  .color-swatch {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .color-swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .swatch-block {
+    height: 88px;
+    position: relative;
+  }
+
+  .swatch-block .copy-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.15);
+    color: white;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    opacity: 0;
+    transition: opacity 0.15s;
+    backdrop-filter: blur(2px);
+  }
+
+  .color-swatch:hover .copy-hint { opacity: 1; }
+
+  .swatch-info {
+    padding: var(--sp-3) var(--sp-3);
+    background: var(--bg);
+  }
+
+  .swatch-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .swatch-hex {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+  }
+
+  /* Scale row */
+  .scale-row {
+    margin-bottom: var(--sp-8);
+  }
+
+  .scale-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .scale-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .scale-swatches {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .scale-swatch {
+    aspect-ratio: 1;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .scale-swatch:hover { transform: scaleY(1.05); z-index: 1; }
+
+  .scale-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--fg);
+    color: var(--primary-fg);
+    font-size: 10px;
+    font-family: var(--font-mono);
+    padding: 3px 6px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .scale-swatch:hover .scale-tooltip { opacity: 1; }
+
+  /* Semantic color table */
+  .semantic-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    font-size: 13.5px;
+  }
+
+  .semantic-table th {
+    text-align: left;
+    padding: var(--sp-3) var(--sp-5);
+    background: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted-fg);
+    font-family: var(--font-mono);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .semantic-table td {
+    padding: var(--sp-3) var(--sp-5);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .semantic-table tr:last-child td { border-bottom: none; }
+
+  .semantic-table tr:hover td { background: var(--muted); }
+
+  .token-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .dot {
+    width: 18px; height: 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0,0,0,0.06);
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .token-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg);
+  }
+
+  .token-hex {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  .token-usage {
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  /* ─── Typography Section ──────────────────────────────────── */
+  .type-specimens {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: baseline;
+    gap: var(--sp-8);
+    padding: var(--sp-5) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .type-row:last-child { border-bottom: none; }
+
+  .type-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .type-meta-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .type-meta-detail {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+  }
+
+  .type-sample { overflow: hidden; }
+
+  /* Font family cards */
+  .font-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-10);
+  }
+
+  .font-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-6);
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .font-card::before {
+    content: 'Aa';
+    position: absolute;
+    right: var(--sp-4);
+    top: var(--sp-2);
+    font-size: 72px;
+    font-weight: 700;
+    opacity: 0.04;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .font-card-name {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+    margin-bottom: var(--sp-2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .font-card-family {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: var(--sp-3);
+  }
+
+  .font-card-weights {
+    display: flex;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+  }
+
+  .weight-chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    background: var(--muted);
+    color: var(--muted-fg);
+    font-family: var(--font-mono);
+  }
+
+  .font-card-preview {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted-fg);
+  }
+
+  /* ─── Spacing Section ─────────────────────────────────────── */
+  .spacing-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .spacing-row {
+    display: grid;
+    grid-template-columns: 80px 120px 1fr;
+    align-items: center;
+    gap: var(--sp-6);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spacing-row:last-child { border-bottom: none; }
+
+  .spacing-key {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .spacing-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  .spacing-bar-wrap {
+    height: 12px;
+    background: var(--muted);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .spacing-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    transition: width 0.3s;
+  }
+
+  /* ─── Radius Section ──────────────────────────────────────── */
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .radius-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-5);
+    text-align: center;
+  }
+
+  .radius-preview {
+    width: 64px; height: 64px;
+    background: var(--muted);
+    border: 2px solid var(--primary);
+    margin: 0 auto var(--sp-4);
+  }
+
+  .radius-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 2px;
+  }
+
+  .radius-value {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+  }
+
+  /* ─── Component Previews ──────────────────────────────────── */
+  .components-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .component-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .component-preview {
+    padding: var(--sp-8);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    border-bottom: 1px solid var(--border);
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+  }
+
+  .component-label {
+    padding: var(--sp-3) var(--sp-5);
+    background: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Actual component styles */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+
+  .btn-primary { background: var(--primary); color: var(--primary-fg); }
+  .btn-primary:hover { background: var(--n-800); }
+  .btn-secondary { background: var(--secondary); color: var(--secondary-fg); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--n-200); }
+  .btn-outline { background: transparent; color: var(--fg); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .btn-outline:hover { background: var(--muted); }
+  .btn-destructive { background: var(--destructive); color: var(--destructive-fg); }
+  .btn-ghost { background: transparent; color: var(--muted-fg); }
+  .btn-ghost:hover { background: var(--muted); color: var(--fg); }
+
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+  .btn-lg { height: 44px; padding: 0 18px; font-size: 15px; }
+
+  .input-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .input-field {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-family: var(--font-sans);
+    background: var(--input);
+    color: var(--fg);
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .input-field:focus {
+    border-color: var(--n-400);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  .badge-demo { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+  .badge-default { background: var(--primary); color: var(--primary-fg); }
+  .badge-secondary { background: var(--secondary); color: var(--secondary-fg); border-color: var(--border); }
+  .badge-outline { background: transparent; border-color: var(--border); color: var(--fg); }
+  .badge-blue { background: var(--b-50); color: var(--b-700); border-color: var(--b-200); }
+  .badge-destructive { background: var(--destructive); color: var(--destructive-fg); }
+
+  .card-demo {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-5);
+    width: 100%;
+    max-width: 280px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .card-demo-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: var(--sp-1);
+    letter-spacing: -0.2px;
+  }
+
+  .card-demo-body {
+    font-size: 13px;
+    color: var(--muted-fg);
+    line-height: 1.5;
+    margin-bottom: var(--sp-4);
+  }
+
+  /* ─── Copied toast ────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--fg);
+    color: var(--primary-fg);
+    font-size: 13px;
+    font-family: var(--font-mono);
+    padding: 10px 18px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── Scrollbar ───────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* ─── Animations ──────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section { animation: fadeUp 0.4s ease both; }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">Copied!</div>
+
+<div class="page-wrapper">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="wordmark">Obra SASS Kit</div>
+      <div class="tagline">Brand Guidelines v1.0</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Foundations</div>
+      <a href="#colors" class="nav-link">Colors</a>
+      <a href="#typography" class="nav-link">Typography</a>
+      <a href="#spacing" class="nav-link">Spacing</a>
+      <a href="#radii" class="nav-link">Border Radius</a>
+    </div>
+    <div class="nav-section" style="margin-top: var(--sp-4)">
+      <div class="nav-label">Components</div>
+      <a href="#components" class="nav-link">UI Components</a>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+      <div class="toggle-icon"></div>
+      <span class="toggle-label">Dark mode</span>
+      <span class="toggle-mode" id="toggleMode">OFF</span>
+    </button>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="page-hero">
+      <div class="hero-badge">obra-sass-kit · shadcn</div>
+      <h1>Brand Guidelines</h1>
+      <p>A comprehensive design system with production-ready components, design tokens, and templates. From prototype to production in hours, not weeks.</p>
+      <div class="hero-meta">
+        <span><strong>Font</strong> Geist / Geist Mono</span>
+        <span><strong>Scale</strong> Neutral + Blue</span>
+        <span><strong>Mode</strong> shadcn (light)</span>
+      </div>
+    </div>
+
+    <!-- ── COLORS ── -->
+    <section class="section" id="colors">
+      <div class="section-header">
+        <div class="section-label">01 — Colors</div>
+        <div class="section-title">Color System</div>
+        <p class="section-desc">Obra uses two primary scales — a neutral grayscale and a brand blue — plus a semantic layer that maps tokens to roles. Click any swatch to copy its hex.</p>
+      </div>
+
+      <!-- Neutral Scale -->
+      <div class="scale-row">
+        <div class="scale-label">Neutral Scale</div>
+        <div class="scale-swatches">
+          <div class="scale-swatch" style="background:#fafafa" onclick="copyColor('#fafafa')" title="50">
+            <div class="scale-tooltip">50 · #fafafa</div>
+          </div>
+          <div class="scale-swatch" style="background:#f5f5f5" onclick="copyColor('#f5f5f5')">
+            <div class="scale-tooltip">100 · #f5f5f5</div>
+          </div>
+          <div class="scale-swatch" style="background:#e5e5e5" onclick="copyColor('#e5e5e5')">
+            <div class="scale-tooltip">200 · #e5e5e5</div>
+          </div>
+          <div class="scale-swatch" style="background:#d4d4d4" onclick="copyColor('#d4d4d4')">
+            <div class="scale-tooltip">300 · #d4d4d4</div>
+          </div>
+          <div class="scale-swatch" style="background:#a3a3a3" onclick="copyColor('#a3a3a3')">
+            <div class="scale-tooltip">400 · #a3a3a3</div>
+          </div>
+          <div class="scale-swatch" style="background:#737373" onclick="copyColor('#737373')">
+            <div class="scale-tooltip">500 · #737373</div>
+          </div>
+          <div class="scale-swatch" style="background:#525252" onclick="copyColor('#525252')">
+            <div class="scale-tooltip">600 · #525252</div>
+          </div>
+          <div class="scale-swatch" style="background:#404040" onclick="copyColor('#404040')">
+            <div class="scale-tooltip">700 · #404040</div>
+          </div>
+          <div class="scale-swatch" style="background:#262626" onclick="copyColor('#262626')">
+            <div class="scale-tooltip">800 · #262626</div>
+          </div>
+          <div class="scale-swatch" style="background:#171717" onclick="copyColor('#171717')">
+            <div class="scale-tooltip">900 · #171717</div>
+          </div>
+          <div class="scale-swatch" style="background:#0a0a0a" onclick="copyColor('#0a0a0a')">
+            <div class="scale-tooltip">950 · #0a0a0a</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blue Scale -->
+      <div class="scale-row">
+        <div class="scale-label">Brand Blue</div>
+        <div class="scale-swatches">
+          <div class="scale-swatch" style="background:#eff6ff" onclick="copyColor('#eff6ff')">
+            <div class="scale-tooltip">50 · #eff6ff</div>
+          </div>
+          <div class="scale-swatch" style="background:#dbeafe" onclick="copyColor('#dbeafe')">
+            <div class="scale-tooltip">100 · #dbeafe</div>
+          </div>
+          <div class="scale-swatch" style="background:#bfdbfe" onclick="copyColor('#bfdbfe')">
+            <div class="scale-tooltip">200 · #bfdbfe</div>
+          </div>
+          <div class="scale-swatch" style="background:#93c5fd" onclick="copyColor('#93c5fd')">
+            <div class="scale-tooltip">300 · #93c5fd</div>
+          </div>
+          <div class="scale-swatch" style="background:#60a5fa" onclick="copyColor('#60a5fa')">
+            <div class="scale-tooltip">400 · #60a5fa</div>
+          </div>
+          <div class="scale-swatch" style="background:#3b82f6" onclick="copyColor('#3b82f6')">
+            <div class="scale-tooltip">500 · #3b82f6</div>
+          </div>
+          <div class="scale-swatch" style="background:#2563eb" onclick="copyColor('#2563eb')">
+            <div class="scale-tooltip">600 · #2563eb</div>
+          </div>
+          <div class="scale-swatch" style="background:#1d4ed8" onclick="copyColor('#1d4ed8')">
+            <div class="scale-tooltip">700 · #1d4ed8</div>
+          </div>
+          <div class="scale-swatch" style="background:#1e40af" onclick="copyColor('#1e40af')">
+            <div class="scale-tooltip">800 · #1e40af</div>
+          </div>
+          <div class="scale-swatch" style="background:#1e3a8a" onclick="copyColor('#1e3a8a')">
+            <div class="scale-tooltip">900 · #1e3a8a</div>
+          </div>
+          <div class="scale-swatch" style="background:#172554" onclick="copyColor('#172554')">
+            <div class="scale-tooltip">950 · #172554</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semantic Tokens -->
+      <div style="margin-top: var(--sp-10); margin-bottom: var(--sp-4)">
+        <div class="scale-label">Semantic Tokens (Light Mode)</div>
+      </div>
+      <table class="semantic-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Hex Value</th>
+            <th>Usage</th>
+          </tr>
+        </thead>
+        <tbody id="semantic-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ── TYPOGRAPHY ── -->
+    <section class="section" id="typography">
+      <div class="section-header">
+        <div class="section-label">02 — Typography</div>
+        <div class="section-title">Type System</div>
+        <p class="section-desc">Obra uses Geist for all sans-serif copy and headings, with Geist Mono for code, labels, and metadata.</p>
+      </div>
+
+      <div class="font-cards">
+        <div class="font-card">
+          <div class="font-card-name">Primary / Headings / Body</div>
+          <div class="font-card-family" style="font-family:'Geist',sans-serif">Geist</div>
+          <div class="font-card-weights">
+            <span class="weight-chip">100 Thin</span>
+            <span class="weight-chip">300 Light</span>
+            <span class="weight-chip">400 Regular</span>
+            <span class="weight-chip">500 Medium</span>
+            <span class="weight-chip">600 Semibold</span>
+            <span class="weight-chip">700 Bold</span>
+            <span class="weight-chip">900 Black</span>
+          </div>
+          <div class="font-card-preview" style="font-family:'Geist',sans-serif">
+            The quick brown fox jumps over the lazy dog
+          </div>
+        </div>
+        <div class="font-card">
+          <div class="font-card-name">Monospace / Code / Labels</div>
+          <div class="font-card-family" style="font-family:'Geist Mono',monospace">Geist Mono</div>
+          <div class="font-card-weights">
+            <span class="weight-chip">400 Regular</span>
+            <span class="weight-chip">500 Medium</span>
+            <span class="weight-chip">600 Semibold</span>
+            <span class="weight-chip">700 Bold</span>
+          </div>
+          <div class="font-card-preview" style="font-family:'Geist Mono',monospace">
+            The quick brown fox jumps over the lazy dog
+          </div>
+        </div>
+      </div>
+
+      <div class="type-specimens">
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Heading 1</div>
+            <div class="type-meta-detail">48px / 600 / −1.5px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:48px;font-weight:600;letter-spacing:-1.5px;line-height:1">Build beautiful interfaces</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Heading 2</div>
+            <div class="type-meta-detail">30px / 600 / −1px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1">Design system for scale</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Heading 3</div>
+            <div class="type-meta-detail">24px / 500 / −1px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:24px;font-weight:500;letter-spacing:-1px;line-height:1.2">Production-ready components</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Heading 4</div>
+            <div class="type-meta-detail">20px / 600 / 0px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:20px;font-weight:600;line-height:1.3">Accessible by default</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Paragraph Large</div>
+            <div class="type-meta-detail">18px / 400 / 0px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:18px;font-weight:400;line-height:1.5;color:var(--muted-fg)">A comprehensive design system with production-ready components, design tokens, and templates.</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Paragraph Regular</div>
+            <div class="type-meta-detail">16px / 400 / 0px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:16px;font-weight:400;line-height:1.5;color:var(--muted-fg)">From prototype to production in hours, not weeks. Built for teams who ship.</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Paragraph Small</div>
+            <div class="type-meta-detail">14px / 400 / 0px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:14px;font-weight:400;line-height:1.43;color:var(--muted-fg)">Small body text for captions, helpers, and secondary information across the interface.</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Caption</div>
+            <div class="type-meta-detail">14px / 400 / +1.5px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:14px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted-fg)">Section label</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-meta-name">Monospaced</div>
+            <div class="type-meta-detail">16px / 400 / 0px</div>
+          </div>
+          <div class="type-sample">
+            <span style="font-size:16px;font-family:var(--font-mono);color:var(--muted-fg)">const token = 'general/primary'</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SPACING ── -->
+    <section class="section" id="spacing">
+      <div class="section-header">
+        <div class="section-label">03 — Spacing</div>
+        <div class="section-title">Spacing Scale</div>
+        <p class="section-desc">Based on a 4px base unit. All spacing tokens are absolute values mapped from the shadcn scale.</p>
+      </div>
+
+      <div class="spacing-grid" id="spacing-grid"></div>
+    </section>
+
+    <!-- ── BORDER RADIUS ── -->
+    <section class="section" id="radii">
+      <div class="section-header">
+        <div class="section-label">04 — Border Radius</div>
+        <div class="section-title">Corner Radii</div>
+        <p class="section-desc">Consistent radii across all UI elements to maintain visual cohesion.</p>
+      </div>
+
+      <div class="radius-grid">
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:0px"></div>
+          <div class="radius-name">None</div>
+          <div class="radius-value">0px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:4px"></div>
+          <div class="radius-name">sm</div>
+          <div class="radius-value">4px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:6px"></div>
+          <div class="radius-name">md</div>
+          <div class="radius-value">6px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:8px"></div>
+          <div class="radius-name">lg</div>
+          <div class="radius-value">8px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:12px"></div>
+          <div class="radius-name">xl</div>
+          <div class="radius-value">12px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:16px"></div>
+          <div class="radius-name">2xl</div>
+          <div class="radius-value">16px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:24px"></div>
+          <div class="radius-name">3xl</div>
+          <div class="radius-value">24px</div>
+        </div>
+        <div class="radius-card">
+          <div class="radius-preview" style="border-radius:9999px"></div>
+          <div class="radius-name">full</div>
+          <div class="radius-value">9999px</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COMPONENTS ── -->
+    <section class="section" id="components">
+      <div class="section-header">
+        <div class="section-label">05 — Components</div>
+        <div class="section-title">UI Components</div>
+        <p class="section-desc">Core building blocks styled with design tokens for consistency across every interface.</p>
+      </div>
+
+      <!-- View mode toggle -->
+      <div class="split-toggle-bar">
+        <button class="split-btn active" id="btn-single" onclick="setView('single')">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="11" height="11" rx="2"/></svg>
+          Single
+        </button>
+        <button class="split-btn" id="btn-split" onclick="setView('split')">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="4.5" height="11" rx="1.5"/><rect x="7.5" y="1" width="4.5" height="11" rx="1.5"/></svg>
+          Split view
+        </button>
+      </div>
+
+      <!-- Single view (default) -->
+      <div id="components-single">
+        <div class="components-grid">
+          <div class="component-card">
+            <div class="component-preview">
+              <button class="btn btn-primary">Get Started</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-outline">Outline</button>
+            </div>
+            <div class="component-label">Buttons · Primary / Secondary / Outline</div>
+          </div>
+          <div class="component-card">
+            <div class="component-preview">
+              <button class="btn btn-primary btn-sm">Small</button>
+              <button class="btn btn-primary">Default</button>
+              <button class="btn btn-primary btn-lg">Large</button>
+            </div>
+            <div class="component-label">Buttons · Size Variants</div>
+          </div>
+          <div class="component-card">
+            <div class="component-preview">
+              <button class="btn btn-ghost">Ghost</button>
+              <button class="btn btn-destructive">Destructive</button>
+            </div>
+            <div class="component-label">Buttons · Ghost / Destructive</div>
+          </div>
+          <div class="component-card">
+            <div class="component-preview">
+              <div class="input-demo">
+                <div class="input-label">Email address</div>
+                <input class="input-field" type="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="component-label">Input · Text Field</div>
+          </div>
+          <div class="component-card">
+            <div class="component-preview">
+              <div class="badge-demo">
+                <span class="badge badge-default">Default</span>
+                <span class="badge badge-secondary">Secondary</span>
+                <span class="badge badge-outline">Outline</span>
+                <span class="badge badge-blue">Blue</span>
+                <span class="badge badge-destructive">Error</span>
+              </div>
+            </div>
+            <div class="component-label">Badges · All Variants</div>
+          </div>
+          <div class="component-card">
+            <div class="component-preview">
+              <div class="card-demo">
+                <div class="card-demo-title">Component card</div>
+                <div class="card-demo-body">Reusable UI building blocks styled consistently with design tokens.</div>
+                <button class="btn btn-primary btn-sm">Learn more</button>
+              </div>
+            </div>
+            <div class="component-label">Card · Default</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split view (light | dark) -->
+      <div class="components-split" id="components-split">
+
+        <!-- Light pane -->
+        <div class="split-pane split-pane-light">
+          <div class="split-pane-label">☀︎ Light</div>
+          <div class="components-grid">
+            <div class="component-card">
+              <div class="component-preview">
+                <button class="btn btn-primary">Get Started</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-outline">Outline</button>
+              </div>
+              <div class="component-label">Buttons</div>
+            </div>
+            <div class="component-card">
+              <div class="component-preview">
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn btn-destructive">Destructive</button>
+              </div>
+              <div class="component-label">Ghost / Destructive</div>
+            </div>
+            <div class="component-card">
+              <div class="component-preview">
+                <div class="input-demo">
+                  <div class="input-label">Email address</div>
+                  <input class="input-field" type="email" placeholder="you@example.com" style="background:#fff;color:#0a0a0a;border-color:#e5e5e5">
+                </div>
+              </div>
+              <div class="component-label">Input</div>
+            </div>
+            <div class="component-card">
+              <div class="component-preview">
+                <div class="badge-demo">
+                  <span class="badge badge-default">Default</span>
+                  <span class="badge badge-secondary">Secondary</span>
+                  <span class="badge badge-outline">Outline</span>
+                  <span class="badge badge-blue">Blue</span>
+                </div>
+              </div>
+              <div class="component-label">Badges</div>
+            </div>
+            <div class="component-card">
+              <div class="component-preview">
+                <div class="card-demo" style="background:#fff;border-color:#e5e5e5">
+                  <div class="card-demo-title" style="color:#0a0a0a">Component card</div>
+                  <div class="card-demo-body" style="color:#737373">Reusable UI building blocks.</div>
+                  <button class="btn btn-primary btn-sm" style="background:#171717;color:#fafafa">Learn more</button>
+                </div>
+              </div>
+              <div class="component-label">Card</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark pane -->
+        <div class="split-pane split-pane-dark">
+          <div class="split-pane-label">☾ Dark</div>
+          <div class="components-grid">
+            <div class="component-card" style="border-color:#262626">
+              <div class="component-preview" style="background:#0a0a0a;border-color:#262626">
+                <button class="btn" style="background:#fafafa;color:#0a0a0a">Get Started</button>
+                <button class="btn" style="background:#1a1a1a;color:#fafafa;border:1px solid #262626">Secondary</button>
+                <button class="btn" style="background:transparent;color:#fafafa;border:1px solid #262626">Outline</button>
+              </div>
+              <div class="component-label" style="background:#1a1a1a;color:#525252">Buttons</div>
+            </div>
+            <div class="component-card" style="border-color:#262626">
+              <div class="component-preview" style="background:#0a0a0a;border-color:#262626">
+                <button class="btn" style="background:transparent;color:#737373">Ghost</button>
+                <button class="btn" style="background:#3b0d0d;color:#f87171">Destructive</button>
+              </div>
+              <div class="component-label" style="background:#1a1a1a;color:#525252">Ghost / Destructive</div>
+            </div>
+            <div class="component-card" style="border-color:#262626">
+              <div class="component-preview" style="background:#0a0a0a;border-color:#262626">
+                <div class="input-demo">
+                  <div class="input-label" style="color:#fafafa">Email address</div>
+                  <input class="input-field" type="email" placeholder="you@example.com" style="background:#111;color:#fafafa;border-color:#262626">
+                </div>
+              </div>
+              <div class="component-label" style="background:#1a1a1a;color:#525252">Input</div>
+            </div>
+            <div class="component-card" style="border-color:#262626">
+              <div class="component-preview" style="background:#0a0a0a;border-color:#262626">
+                <div class="badge-demo">
+                  <span class="badge" style="background:#fafafa;color:#0a0a0a">Default</span>
+                  <span class="badge" style="background:#1a1a1a;color:#fafafa;border-color:#262626">Secondary</span>
+                  <span class="badge" style="background:transparent;color:#fafafa;border-color:#262626">Outline</span>
+                  <span class="badge" style="background:#172554;color:#93c5fd;border-color:#1d4ed8">Blue</span>
+                </div>
+              </div>
+              <div class="component-label" style="background:#1a1a1a;color:#525252">Badges</div>
+            </div>
+            <div class="component-card" style="border-color:#262626">
+              <div class="component-preview" style="background:#0a0a0a;border-color:#262626">
+                <div class="card-demo" style="background:#111;border-color:#262626">
+                  <div class="card-demo-title" style="color:#fafafa">Component card</div>
+                  <div class="card-demo-body" style="color:#737373">Reusable UI building blocks.</div>
+                  <button class="btn btn-primary btn-sm" style="background:#fafafa;color:#0a0a0a">Learn more</button>
+                </div>
+              </div>
+              <div class="component-label" style="background:#1a1a1a;color:#525252">Card</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* ── Dark mode toggle ── */
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('toggleMode').textContent = isDark ? 'OFF' : 'ON';
+    localStorage.setItem('obra-theme', isDark ? 'light' : 'dark');
+  }
+
+  // Persist preference
+  (function() {
+    const saved = localStorage.getItem('obra-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById('toggleMode');
+        if (el) el.textContent = 'ON';
+      });
+    }
+  })();
+
+  /* ── Split view toggle ── */
+  function setView(mode) {
+    const single = document.getElementById('components-single');
+    const split  = document.getElementById('components-split');
+    const btnS   = document.getElementById('btn-single');
+    const btnSp  = document.getElementById('btn-split');
+
+    if (mode === 'split') {
+      single.style.display = 'none';
+      split.classList.add('visible');
+      btnS.classList.remove('active');
+      btnSp.classList.add('active');
+    } else {
+      single.style.display = '';
+      split.classList.remove('visible');
+      btnS.classList.add('active');
+      btnSp.classList.remove('active');
+    }
+  }
+
+  /* ── Semantic tokens table ── */
+  const semanticTokens = [
+    { name: 'general/background', hex: '#ffffff', usage: 'Page and panel backgrounds' },
+    { name: 'general/foreground', hex: '#0a0a0a', usage: 'Primary text' },
+    { name: 'general/primary', hex: '#171717', usage: 'Primary action backgrounds' },
+    { name: 'general/primary foreground', hex: '#fafafa', usage: 'Text on primary backgrounds' },
+    { name: 'general/secondary', hex: '#f5f5f5', usage: 'Secondary action backgrounds' },
+    { name: 'general/secondary foreground', hex: '#171717', usage: 'Text on secondary' },
+    { name: 'general/muted', hex: '#f5f5f5', usage: 'Subtle background areas' },
+    { name: 'general/muted foreground', hex: '#737373', usage: 'Secondary / placeholder text' },
+    { name: 'general/border', hex: '#e5e5e5', usage: 'Dividers, strokes, outlines' },
+    { name: 'general/input', hex: '#ffffff', usage: 'Form input backgrounds' },
+    { name: 'general/destructive', hex: '#ffe2e2', usage: 'Error state backgrounds' },
+    { name: 'general/destructive foreground', hex: '#dc2626', usage: 'Error text and icons' },
+    { name: 'card/card', hex: '#ffffff', usage: 'Card surface backgrounds' },
+    { name: 'focus/ring', hex: '#d4d4d4', usage: 'Keyboard focus rings' },
+    { name: 'sidebar/sidebar', hex: '#fafafa', usage: 'Sidebar background' },
+    { name: 'sidebar/sidebar border', hex: '#e5e5e5', usage: 'Sidebar border' },
+  ];
+
+  const tbody = document.getElementById('semantic-tbody');
+  semanticTokens.forEach(t => {
+    const usage = {
+      'general/background': 'Page and panel backgrounds',
+      'general/foreground': 'Primary text',
+      'general/primary': 'Primary action backgrounds',
+      'general/primary foreground': 'Text on primary backgrounds',
+      'general/secondary': 'Secondary action backgrounds',
+      'general/secondary foreground': 'Text on secondary',
+      'general/muted': 'Subtle background areas',
+      'general/muted foreground': 'Secondary / placeholder text',
+      'general/border': 'Dividers, strokes, outlines',
+      'general/input': 'Form input backgrounds',
+      'general/destructive': 'Error state backgrounds',
+      'general/destructive foreground': 'Error text and icons',
+      'card/card': 'Card surface backgrounds',
+      'focus/ring': 'Keyboard focus rings',
+      'sidebar/sidebar': 'Sidebar background',
+      'sidebar/sidebar border': 'Sidebar border',
+    };
+
+    tbody.innerHTML += `
+      <tr onclick="copyColor('${t.hex}')">
+        <td>
+          <div class="token-dot">
+            <div class="dot" style="background:${t.hex}"></div>
+            <span class="token-name">${t.name}</span>
+          </div>
+        </td>
+        <td><span class="token-hex">${t.hex}</span></td>
+        <td><span class="token-usage">${t.usage}</span></td>
+      </tr>`;
+  });
+
+  /* ── Spacing scale ── */
+  const spacingTokens = [
+    { key: '0', val: 0 }, { key: '0.5', val: 2 }, { key: '1', val: 4 },
+    { key: '2', val: 8 }, { key: '3', val: 12 }, { key: '4', val: 16 },
+    { key: '5', val: 20 }, { key: '6', val: 24 }, { key: '8', val: 32 },
+    { key: '10', val: 40 }, { key: '12', val: 48 }, { key: '16', val: 64 },
+    { key: '20', val: 80 }, { key: '24', val: 96 }, { key: '32', val: 128 },
+    { key: '40', val: 160 }, { key: '48', val: 192 }, { key: '64', val: 256 },
+  ];
+  const maxSpacing = 256;
+  const grid = document.getElementById('spacing-grid');
+  spacingTokens.forEach(s => {
+    const pct = Math.min((s.val / maxSpacing) * 100, 100);
+    grid.innerHTML += `
+      <div class="spacing-row">
+        <span class="spacing-key">sp-${s.key}</span>
+        <span class="spacing-value">${s.val}px</span>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:${pct}%"></div>
+        </div>
+      </div>`;
+  });
+
+  /* ── Copy to clipboard ── */
+  function copyColor(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const toast = document.getElementById('toast');
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    });
+  }
+
+  /* ── Active nav on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
